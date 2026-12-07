@@ -1,0 +1,1 @@
+{"name":"quizbuehne-local","pages_build_output_dir":"./dist","compatibility_date":"2025-10-01","services":[{"binding":"QUIZ_API","service":"quizbuehne-local-api"}]}

@@ -1,0 +1,14 @@
+export type Role = "admin" | "player" | "tv";
+export type Config = { mode: "solo" | "team"; seconds: number; late: "play" | "watch"; half: boolean; boost: boolean; multiplier: number; shuffleAnswers: boolean; shuffleQuestions: boolean };
+export type Question = { id: string; text: string; options: string[]; correct: number; points: number; category: string; difficulty: number; explanation: string; archived: number };
+export type Quiz = { id: string; title: string; ids: string[]; settings: Config; archived: number };
+export type Actor = { id: string; name: string; points: number; rank: number; right: number; wrong: number; best: number; bestQuestion: string; used: number; half: string; boost: string; color: string; emoji: string };
+export type Player = { id: string; name: string; team: string | null; spectator: boolean };
+export type RoomState = { code: string; title: string; run: string; seq: number; stage: number; phase: string; before: string; round: number; total: number; now: number; deadline: number; left: number; cfg: Config; tv: boolean; news: { id: string; text: string; at: number }[]; standings: Actor[]; lastDelta: Record<string, number>; question: { text: string; options: string[]; correct?: number; points: number; category: string; explanation?: string } | null; me?: Player; actor?: string; choice?: number; hidden?: number[]; players?: Player[]; answers?: Record<string, { choice: number; by: string; at: number }> };
+export type Catalog = { questions: Question[]; quizzes: Quiz[]; categories: string[]; rooms: { code: string; title: string; created_at: number }[]; results: { run: string; room: string; title: string; ended_at: number }[] };
+export const settings: Config = { mode: "solo", seconds: 30, late: "play", half: true, boost: true, multiplier: 2, shuffleAnswers: true, shuffleQuestions: false };
+export const difficulty = ["Leicht", "Mittel", "Schwer", "Sehr schwer"];
+export const phaseNames: Record<string, string> = { lobby: "Lobby", ready: "Frage geöffnet", open: "Antwortzeit", closed: "Antworten geschlossen", revealed: "Auflösung", paused: "Spielpause", ended: "Endstand" };
+export const pts = (n: number) => n.toLocaleString("de-DE");
+export const ABC = "ABCD";
+export type Command = (action: string, data?: Record<string, unknown>) => Promise<void>;
