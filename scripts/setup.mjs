@@ -44,7 +44,13 @@ if (!local && env.CF_PAGES_BRANCH !== "main") {
 }
 if (!local) {
 
-  if (!/^[a-f0-9]{32}$/i.test(account || "") || !env.CLOUDFLARE_API_TOKEN || !env.QUIZ_ADMIN_PASSWORD || env.QUIZ_ADMIN_PASSWORD.length < 12) throw Error("Account-ID, API-Token und Admin-Passwort (mind. 12 Zeichen) als Secrets setzen.");
+  const errors = [];
+  if (!account) errors.push("CLOUDFLARE_ACCOUNT_ID fehlt.");
+  else if (!/^[a-f0-9]{32}$/i.test(account)) errors.push("CLOUDFLARE_ACCOUNT_ID muss aus genau 32 Hex-Zeichen bestehen.");
+  if (!env.CLOUDFLARE_API_TOKEN?.trim()) errors.push("CLOUDFLARE_API_TOKEN fehlt.");
+  if (!env.QUIZ_ADMIN_PASSWORD) errors.push("QUIZ_ADMIN_PASSWORD fehlt.");
+  else if (env.QUIZ_ADMIN_PASSWORD.length < 12) errors.push("QUIZ_ADMIN_PASSWORD muss mindestens 12 Zeichen haben.");
+  if (errors.length) throw Error("Pages / Production: " + errors.join(" "));
 
   let db = (await api("/d1/database?name=" + name + "-db")).find(d => d.name === name + "-db");
 
